@@ -1,1785 +1,1639 @@
+Acá tenés el archivo completo y listo para usar, manteniendo **toda la información, textos, fechas, enlaces y archivos originales intactos**, pero con un rediseño de corte **editorial académico** (como una revista o programa impreso de facultad):
+
+### Qué se cambió y agregó
+* **Paleta en colores secundarios:** Base en papel claro cálido (`#F7F4EE`), texto carbón de alto contraste (`#1D211E`), **verde bosque** (`#1F4E3D`) como color principal, **naranja terracota** (`#C2592B`) para acentos, barras y enlaces, y **violeta berenjena** (`#5B3F6E`) para destacar evaluaciones y entregas.
+* **Tipografía clara y editorial:** `EB Garamond` para títulos académicos y `Inter` con excelente interlineado y ancho de lectura para textos y bibliografía.
+* **Funciones nuevas (sin romper tus links):**
+  * **Buscador en vivo de bibliografía:** Escribís un autor, año o título (ej. *Sluzki*, *1968*, *Lanús*), filtra los textos al instante y abre automáticamente los desplegables donde hay coincidencias.
+  * **Botones "Expandir todo" / "Contraer todo"** en Materiales.
+  * **Etiquetas visuales de archivo** (`PDF` / `DOC` / `DOCX`) agregadas automáticamente por JS para distinguir rápido el formato.
+  * **Barra de progreso de lectura** sutil arriba y botón **Volver arriba**.
+  * **Corrección de HTML:** Se limpiaron etiquetas sueltas y anidadas mal cerradas (`<section>` dentro de `<p>`, `<ul>` duplicados y una llave extra en el CSS) para que el acordeón y el diseño funcionen de forma estable en escritorio y celular.
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Seminario – La familia como objeto de intervención psi</title>
 
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-      
-html{
-
-scroll-padding-top:90px;
-
-}
-      
-html{
-scroll-behavior:smooth;
-}
-
-body{
-font-family:Inter,sans-serif;
-background:#edf2f7;
-color:#111827;
-line-height:1.75;
-}
-
-/* NAVBAR */
-
-nav{
-position:fixed;
-top:0;
-width:100%;
-background:#0f172a;
-border-bottom:4px solid #2563eb;
-box-shadow:0 8px 24px rgba(0,0,0,.25);
-z-index:999;
-}
-
-nav ul{
-display:flex;
-justify-content:center;
-gap:40px;
-list-style:none;
-padding:18px;
-}
-
-nav a{
-color:#f8fafc;
-text-decoration:none;
-font-weight:600;
-transition:.25s;
-}
-
-nav a:hover{
-color:#93c5fd;
-}
-
-/* SECCIONES */
-
-section{
-max-width:1150px;
-margin:auto;
-padding:80px 24px;
-}
-}
-
-/* HERO */
-
-.hero{
-
-margin-top:70px;
-
-background:linear-gradient(135deg,#0f172a,#1e40af);
-
-border-radius:24px;
-
-padding:90px 40px;
-
-text-align:center;
-
-color:white;
-
-box-shadow:0 25px 50px rgba(0,0,0,.25);
-
-}
-
-.hero h1{
-
-font-family:"EB Garamond",serif;
-
-font-size:64px;
-
-color:white;
-
-margin-bottom:12px;
-
-}
-
-.hero h2{
-
-font-size:30px;
-
-font-weight:400;
-
-color:#bfdbfe;
-
-margin-bottom:15px;
-
-}
-
-.hero p{
-
-color:#dbeafe;
-
-}
-
-/* TITULOS */
-
-.section-title{
-
-font-family:"EB Garamond",serif;
-
-font-size:40px;
-
-color:#0f172a;
-
-padding-left:18px;
-
-border-left:6px solid #2563eb;
-
-margin-bottom:30px;
-
-}
-
-/* TARJETAS */
-
-.card,
-.faculty-card{
-
-background:white;
-
-padding:30px;
-
-border-radius:18px;
-
-border-left:6px solid #2563eb;
-
-box-shadow:0 12px 35px rgba(15,23,42,.12);
-
-}
-
-.faculty-name{
-
-font-family:"EB Garamond",serif;
-
-font-size:28px;
-
-color:#0f172a;
-
-margin-bottom:12px;
-
-}
-
-/* TABLAS */
-
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-margin-top:20px;
-
-background:white;
-
-overflow:hidden;
-
-border-radius:18px;
-
-box-shadow:0 10px 30px rgba(0,0,0,.08);
-
-}
-
-th{
-
-background:#1e3a8a;
-
-color:white;
-
-padding:16px;
-
-font-weight:600;
-
-}
-
-td{
-
-padding:16px;
-
-border-bottom:1px solid #e5e7eb;
-
-}
-
-tr:nth-child(even){
-
-background:#f8fafc;
-
-}
-
-tr:hover{
-
-background:#dbeafe;
-
-}
-
-/* POPUP */
-
-.popup-overlay{
-
-position:fixed;
-
-top:0;
-
-left:0;
-
-width:100%;
-
-height:100%;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-background:rgba(0,0,0,.45);
-
-backdrop-filter:blur(6px);
-
-z-index:9999;
-
-}
-
-.popup{
-
-background:white;
-
-padding:35px;
-
-border-radius:20px;
-
-max-width:500px;
-
-width:90%;
-
-text-align:center;
-
-box-shadow:0 25px 50px rgba(0,0,0,.25);
-
-}
-
-.popup h3{
-
-font-family:"EB Garamond",serif;
-
-font-size:34px;
-
-color:#0f172a;
-
-margin-bottom:15px;
-
-}
-
-.popup p{
-
-color:#475569;
-
-margin-bottom:25px;
-
-}
-
-.popup button{
-
-background:#2563eb;
-
-color:white;
-
-border:none;
-
-padding:12px 28px;
-
-border-radius:10px;
-
-cursor:pointer;
-
-font-weight:600;
-
-transition:.2s;
-
-}
-
-.popup button:hover{
-
-background:#1d4ed8;
-
-}
-
-/* ACORDEONES */
-
-.materiales details{
-
-margin:18px 0;
-
-background:white;
-
-border-radius:16px;
-
-overflow:hidden;
-
-box-shadow:0 8px 25px rgba(0,0,0,.08);
-
-}
-
-.materiales summary{
-
-background:#1e3a8a;
-color:white;
-padding:18px 22px;
-cursor:pointer;
-font-size:17px;
-font-weight:600;
-
-display:flex;
-justify-content:space-between;
-align-items:center;
-
-list-style:none;
-
-}
-
-.materiales summary::-webkit-details-marker{
-display:none;
-}
-
-.materiales summary::after{
-
-content:"▸";
-
-font-size:22px;
-
-transition:.25s ease;
-
-color:white;
-
-}
-.materiales details[open] summary::after{
-
-transform:rotate(90deg);
-
-}
-.materiales summary::-webkit-details-marker{
-
-display:none;
-
-}
-
-.materiales ul{
-
-padding:20px 28px;
-
-}
-
-.materiales li{
-
-margin:10px 0;
-
-}
-
-.materiales a{
-
-color:#2563eb;
-
-text-decoration:none;
-
-font-weight:500;
-
-}
-
-.materiales a:hover{
-
-color:#0f172a;
-
-text-decoration:underline;
-
-}
-
-/* VISOR PDF */
-
-.doc-viewer{
-
-margin-top:30px;
-
-background:white;
-
-border-radius:18px;
-
-overflow:hidden;
-
-box-shadow:0 10px 30px rgba(0,0,0,.1);
-
-}
-
-.doc-viewer__bar{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-padding:16px;
-
-background:#f8fafc;
-
-border-bottom:1px solid #e5e7eb;
-
-}
-
-#closeDoc{
-
-background:#2563eb;
-
-color:white;
-
-border:none;
-
-padding:10px 18px;
-
-border-radius:8px;
-
-cursor:pointer;
-
-}
-
-#closeDoc:hover{
-
-background:#1d4ed8;
-
-}
-
-#docFrame{
-
-width:100%;
-
-height:75vh;
-
-border:none;
-
-}
-
-/* FOOTER */
-
-footer{
-
-margin-top:90px;
-
-padding:50px;
-
-background:#0f172a;
-
-color:#cbd5e1;
-
-text-align:center;
-
-}
-
-.link-blanco{
-
-color:#2563eb !important;
-
-}
-
-/* ANIMACION */
-
-@keyframes fadeIn{
-
-from{
-
-opacity:0;
-
-transform:translateY(15px);
-
-}
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
-.popup{
-
-animation:fadeIn .3s ease;
-
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px){
-
-nav ul{
-
-flex-wrap:wrap;
-
-gap:18px;
-
-}
-
-.hero{
-
-padding:60px 25px;
-
-}
-
-.hero h1{
-
-font-size:46px;
-
-}
-
-.hero h2{
-
-font-size:24px;
-
-}
-
-.section-title{
-
-font-size:32px;
-
-}
-
-table{
-
-display:block;
-
-overflow-x:auto;
-
-}
-
-.card,
-.faculty-card{
-
-padding:22px;
-
-}
-
-}
-      /* ========= HERO========= */
-
-.hero{
-
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-
-min-height:100vh;
-
-padding-top:180px;
-padding-bottom:120px;
-
-margin-top:0;
-
-background:linear-gradient(135deg,#0f172a,#1e40af);
-
-border-radius:0 0 30px 30px;
-
-box-shadow:0 25px 50px rgba(0,0,0,.18);
-
-}
-
-.hero-content{
-
-max-width:900px;
-
-}
-
-.hero-badge{
-
-display:inline-block;
-
-padding:8px 18px;
-
-border-radius:50px;
-
-background:rgba(255,255,255,.15);
-
-border:1px solid rgba(255,255,255,.25);
-
-color:#dbeafe;
-
-font-size:14px;
-
-letter-spacing:.5px;
-
-margin-bottom:30px;
-
-backdrop-filter:blur(8px);
-
-}
-
-.hero h1{
-
-font-size:68px;
-
-line-height:1.05;
-
-margin-bottom:24px;
-
-}
-
-.hero-subtitle{
-
-font-size:22px;
-
-color:#dbeafe;
-
-margin-bottom:10px;
-
-}
-
-.hero-profesora{
-
-font-size:18px;
-
-opacity:.9;
-
-margin-bottom:40px;
-
-}
-
-.hero-buttons{
-
-display:flex;
-
-justify-content:center;
-
-gap:20px;
-
-flex-wrap:wrap;
-
-}
-
-.btn-primary{
-
-background:white;
-
-color:#1e3a8a;
-
-padding:15px 32px;
-
-border-radius:12px;
-
-font-weight:700;
-
-text-decoration:none;
-
-transition:.25s;
-
-}
-
-.btn-primary:hover{
-
-transform:translateY(-3px);
-
-box-shadow:0 12px 30px rgba(0,0,0,.25);
-
-}
-
-.btn-secondary{
-
-background:transparent;
-
-border:2px solid rgba(255,255,255,.5);
-
-color:white;
-
-padding:15px 32px;
-
-border-radius:12px;
-
-text-decoration:none;
-
-font-weight:700;
-
-transition:.25s;
-
-}
-
-.btn-secondary:hover{
-
-background:white;
-
-color:#1e3a8a;
-
-}
-      /* ===========================
-      TARJETAS INFORMATIVAS
-=========================== */
-
-.info-cards{
-
-max-width:1200px;
-
-margin:60px auto 100px;
-
-display:grid;
-
-grid-template-columns:repeat(4,1fr);
-
-gap:25px;
-
-padding:0 25px;
-
-}
-
-.info-card{
-
-background:white;
-
-border-radius:20px;
-
-padding:30px;
-
-text-align:center;
-
-box-shadow:0 18px 45px rgba(15,23,42,.10);
-
-transition:.30s;
-
-border-top:5px solid #2563eb;
-
-}
-
-.info-card:hover{
-
-transform:translateY(-8px);
-
-box-shadow:0 30px 60px rgba(15,23,42,.16);
-
-}
-
-.info-icon{
-
-font-size:38px;
-
-margin-bottom:18px;
-
-}
-
-.info-card h3{
-
-font-size:20px;
-
-margin-bottom:10px;
-
-color:#0f172a;
-
-}
-
-.info-card p{
-
-font-size:18px;
-
-font-weight:700;
-
-color:#2563eb;
-
-margin-bottom:6px;
-
-}
-
-.info-card span{
-
-color:#64748b;
-
-font-size:15px;
-
-display:block;
-
-}
-
-@media(max-width:900px){
-
-.info-cards{
-
-grid-template-columns:repeat(2,1fr);
-
-margin-top:30px;
-
-}
-
-}
-
-@media(max-width:600px){
-
-.info-cards{
-
-grid-template-columns:1fr;
-
-}
-
-}
+  :root {
+    --bg: #f7f4ee;
+    --surface: #fffdf9;
+    --surface-alt: #efeae0;
+    --ink: #1d211e;
+    --ink-muted: #525954;
+    --line: #d8d0c2;
+
+    /* Colores secundarios: Verde, Naranja terracota y Violeta */
+    --green: #1f4e3d;
+    --green-soft: #e6efe9;
+    --orange: #c2592b;
+    --orange-soft: #f9ebe4;
+    --violet: #5b3f6e;
+    --violet-soft: #f1ebf5;
+
+    --radius: 10px;
+    --shadow: 0 10px 30px rgba(29, 33, 30, 0.06);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* BARRA DE PROGRESO */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--orange), var(--violet));
+    z-index: 1200;
+    transition: width 0.08s linear;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(247, 244, 238, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    z-index: 999;
+  }
+
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .nav-brand {
+    font-family: "EB Garamond", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+  }
+
+  nav ul a:hover {
+    color: var(--orange);
+  }
+
+  /* CONTENEDORES Y SECCIONES */
+  section {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+
+  .section-divider {
+    max-width: 1060px;
+    margin: 0 auto;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* HERO EDITORIAL */
+  .hero {
+    max-width: 100%;
+    padding: 148px 24px 88px;
+    background-color: var(--green);
+    background-image: radial-gradient(rgba(255, 253, 249, 0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+    color: #fffdf9;
+    border-bottom: 6px solid var(--orange);
+  }
+
+  .hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 253, 249, 0.35);
+    border-radius: 4px;
+    color: #f4ebe4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: "EB Garamond", serif;
+    font-size: clamp(42px, 6.2vw, 68px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: #fffdf9;
+    margin-bottom: 22px;
+  }
+
+  .hero-subtitle {
+    font-size: 20px;
+    font-weight: 400;
+    color: #e4ede7;
+    margin-bottom: 6px;
+  }
+
+  .hero-profesora {
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #f7dfd4;
+    margin-bottom: 36px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fffdf9;
+    border: 1px solid var(--orange);
+  }
+
+  .btn-primary:hover {
+    background: #a84920;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fffdf9;
+    border: 1px solid rgba(255, 253, 249, 0.55);
+  }
+
+  .btn-secondary:hover {
+    background: #fffdf9;
+    color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  /* TARJETAS INFORMATIVAS */
+  .info-cards {
+    max-width: 1060px;
+    margin: -34px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .info-card:nth-child(2) { border-top-color: var(--orange); }
+  .info-card:nth-child(3) { border-top-color: var(--violet); }
+  .info-card:nth-child(4) { border-top-color: var(--green); }
+
+  .info-card h3 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .info-card p {
+    font-family: "EB Garamond", serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .info-card span {
+    font-size: 14px;
+    color: var(--ink-muted);
+    display: block;
+  }
+
+  /* TÍTULOS */
+  .section-title {
+    font-family: "EB Garamond", serif;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 600;
+    color: var(--green);
+    line-height: 1.15;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .section-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 72px;
+    height: 2px;
+    background: var(--orange);
+  }
+
+  /* BLOQUE EDITORIAL SOBRE */
+  .editorial-text {
+    max-width: 760px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .editorial-text p + p {
+    margin-top: 18px;
+  }
+
+  /* TARJETAS */
+  .card,
+  .faculty-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--green);
+    border-radius: var(--radius);
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .faculty-card {
+    border-left-color: var(--violet);
+  }
+
+  .faculty-name {
+    font-family: "EB Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--violet);
+    margin-bottom: 10px;
+  }
+
+  .card.notice-card {
+    border-left-color: var(--orange);
+    background: #fcf8f3;
+  }
+
+  .card.notice-card p + p {
+    margin-top: 12px;
+  }
+
+  /* TABLAS */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  th {
+    background: var(--green);
+    color: #fffdf9;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f9f6f0;
+  }
+
+  tbody tr:hover {
+    background: var(--green-soft);
+  }
+
+  .crono-table td:first-child {
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  .crono-table td:nth-child(2) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .unit-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--surface-alt);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .eval-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--violet-soft);
+    border: 1px solid rgba(91, 63, 110, 0.25);
+    color: var(--violet);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  /* BARRA DE HERRAMIENTAS DE MATERIALES */
+  .materials-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 240px;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(194, 89, 43, 0.14);
+  }
+
+  .tool-btn {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tool-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: var(--green-soft);
+  }
+
+  .search-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    width: 100%;
+    display: none;
+  }
+
+  /* ACORDEONES */
+  .materiales details {
+    margin: 14px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .materiales details details {
+    margin: 12px 18px;
+    border-color: #dfd8ca;
+    box-shadow: none;
+  }
+
+  .materiales summary {
+    background: var(--green);
+    color: #fffdf9;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .materiales summary:hover {
+    background: #173d2f;
+  }
+
+  .materiales details details > summary {
+    background: var(--surface-alt);
+    color: var(--ink);
+    border-left: 4px solid var(--orange);
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+
+  .materiales details details > summary:hover {
+    background: var(--orange-soft);
+  }
+
+  .materiales summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .materiales summary::after {
+    content: "+";
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .materiales details[open] > summary::after {
+    content: "−";
+  }
+
+  .materiales ul {
+    list-style: none;
+    padding: 8px 22px 16px;
+  }
+
+  .materiales li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ebe5d8;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .materiales li:last-child {
+    border-bottom: none;
+  }
+
+  .materiales a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .materiales a:hover {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .materiales a.link-blanco {
+    color: var(--violet);
+    font-weight: 700;
+  }
+
+  .materiales a.link-blanco:hover {
+    color: var(--orange);
+  }
+
+  .file-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .file-tag.pdf {
+    background: var(--orange-soft);
+    color: var(--orange);
+  }
+
+  .file-tag.doc {
+    background: var(--violet-soft);
+    color: var(--violet);
+  }
+
+  .materials-subhead {
+    font-family: "EB Garamond", serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--green);
+    margin: 42px 0 12px;
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  /* VISOR PDF */
+  .doc-viewer {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .doc-viewer__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--line);
+  }
+
+  #closeDoc {
+    background: var(--orange);
+    color: #fffdf9;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #closeDoc:hover {
+    background: #a84920;
+  }
+
+  #docFrame {
+    width: 100%;
+    height: 75vh;
+    border: none;
+  }
+
+  /* POPUP */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(20, 26, 22, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    padding: 20px;
+  }
+
+  .popup {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--orange);
+    padding: 34px 32px;
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .popup h3 {
+    font-family: "EB Garamond", serif;
+    font-size: 34px;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .popup p {
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  .popup button {
+    background: var(--green);
+    color: #fffdf9;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+
+  .popup button:hover {
+    background: var(--orange);
+  }
+
+  /* BOTÓN VOLVER ARRIBA */
+  .back-to-top {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--green);
+    color: #fffdf9;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    z-index: 900;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .back-to-top:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 72px;
+    padding: 44px 24px;
+    background: var(--green);
+    color: #e4ede7;
+    text-align: center;
+    border-top: 4px solid var(--violet);
+    font-size: 15px;
+  }
+
+  footer strong {
+    color: #fffdf9;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .info-cards {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 24px;
+    }
+
+    .nav-brand {
+      display: none;
+    }
+
+    .nav-inner {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 18px;
+    }
+
+    .hero {
+      padding: 132px 20px 68px;
+    }
+
+    section {
+      padding: 52px 20px;
+    }
+
+    .info-cards {
+      grid-template-columns: 1fr;
+      padding: 0 20px;
+    }
+
+    .card,
+    .faculty-card {
+      padding: 22px 20px;
+    }
+
+    .materiales details details {
+      margin: 10px 10px;
+    }
+  }
 </style>
-
 </head>
 
 <body>
+
+<div class="progress-bar" id="progressBar"></div>
+
 <!-- CARTEL EMERGENTE -->
-
 <div class="popup-overlay" id="popupAviso">
-
-<div class="popup">
-
-<h3>Aviso</h3>
-
-<p>
-En caso de no poder descargar bibliografía o ante algún fallo en la web,
-comunicarse con Santi al <strong>1126473370</strong>.
-</p>
-
-<button onclick="cerrarPopup()">Entendido</button>
-
+  <div class="popup">
+    <h3>Aviso</h3>
+    <p>
+      En caso de no poder descargar bibliografía o ante algún fallo en la web,
+      comunicarse con Santi al <strong>1126473370</strong>.
+    </p>
+    <button type="button" onclick="cerrarPopup()">Entendido</button>
+  </div>
 </div>
 
-</div>
+<!-- NAVBAR -->
 <nav>
-<ul>
-<li><a href="#inicio">Inicio</a></li>
-<li><a href="#sobre">Sobre</a></li>
-<li><a href="#docente">Docente</a></li>
-<li><a href="#cronograma">Cronograma</a></li>
-<li><a href="#materiales">Materiales</a></li>
-</ul>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#inicio">Historia de la Psicología · Cát. I</a>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#docente">Docente</a></li>
+      <li><a href="#cronograma">Cronograma</a></li>
+      <li><a href="#materiales">Materiales</a></li>
+    </ul>
+  </div>
 </nav>
 
- <!-- HERO -->
-<section id="inicio" class="hero">
+<!-- HERO -->
+<header id="inicio" class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">
+      Facultad de Psicología · Universidad de Buenos Aires
+    </span>
+    <h1>La familia como<br>objeto de intervención psi</h1>
+    <p class="hero-subtitle">
+      Seminario de grado · Primer Cuatrimestre 2026
+    </p>
+    <p class="hero-profesora">
+      Prof. Dra. Florencia Macchioli
+    </p>
+    <div class="hero-buttons">
+      <a href="#materiales" class="btn-primary">Ver materiales</a>
+      <a href="#cronograma" class="btn-secondary">Cronograma</a>
+    </div>
+  </div>
+</header>
 
-<div class="hero-content">
-
-<span class="hero-badge">
-Facultad de Psicología · Universidad de Buenos Aires
-</span>
-
-<h1>La familia como<br>objeto de intervención psi</h1>
-
-<p class="hero-subtitle">
-Seminario de grado · Primer Cuatrimestre 2026
-</p>
-
-<p class="hero-profesora">
-Prof. Dra. Florencia Macchioli
-</p>
-
-<div class="hero-buttons">
-
-<a href="#materiales" class="btn-primary">
-📚 Ver materiales
-</a>
-
-<a href="#cronograma" class="btn-secondary">
-📅 Cronograma
-</a>
-
-</div>
-
-</div>
-
-</section>
 <!-- TARJETAS INFORMATIVAS -->
-
-<section class="info-cards">
-
-<div class="info-card">
-
-<div class="info-icon">📅</div>
-
-<h3>Horario</h3>
-
-<p>Martes</p>
-
-<span>14:30 – 16:00</span>
-
+<div class="info-cards">
+  <div class="info-card">
+    <h3>Horario</h3>
+    <p>Martes</p>
+    <span>14:30 – 16:00</span>
+  </div>
+  <div class="info-card">
+    <h3>Aula</h3>
+    <p>IN-119</p>
+    <span>Modalidad presencial</span>
+  </div>
+  <div class="info-card">
+    <h3>Bibliografía</h3>
+    <p>Material digital</p>
+    <span>Organizado por unidades</span>
+  </div>
+  <div class="info-card">
+    <h3>Evaluación</h3>
+    <p>Trabajo temático</p>
+    <span>Cronograma disponible</span>
+  </div>
 </div>
 
-<div class="info-card">
-
-<div class="info-icon">📍</div>
-
-<h3>Aula</h3>
-
-<p>IN-119</p>
-
-<span>Modalidad presencial</span>
-
-</div>
-
-<div class="info-card">
-
-<div class="info-icon">📚</div>
-
-<h3>Bibliografía</h3>
-
-<p>Material digital</p>
-
-<span>Organizado por unidades</span>
-
-</div>
-
-<div class="info-card">
-
-<div class="info-icon">📝</div>
-
-<h3>Evaluación</h3>
-
-<p>Trabajo temático</p>
-
-<span>Cronograma disponible</span>
-
-</div>
-
-</section>
 <!-- SOBRE -->
 <section id="sobre">
-
-<h2 class="section-title">Sobre el seminario</h2>
-
-<p>
-Este seminario propone un recorrido teórico y clínico sobre la familia como objeto de intervención en el campo psi.
-</p>
-
-<br>
-
-<p>
-Se abordarán distintos enfoques que han pensado a la familia como dispositivo, estructura y escenario de intervención.
-</p>
-
-<br>
-
-<p>
-Se trabajará sobre las transformaciones contemporáneas de los lazos familiares y sus implicancias clínicas.
-</p>
-
+  <h2 class="section-title">Sobre el seminario</h2>
+  <div class="editorial-text">
+    <p>
+      Este seminario propone un recorrido teórico y clínico sobre la familia como objeto de intervención en el campo psi.
+    </p>
+    <p>
+      Se abordarán distintos enfoques que han pensado a la familia como dispositivo, estructura y escenario de intervención.
+    </p>
+    <p>
+      Se trabajará sobre las transformaciones contemporáneas de los lazos familiares y sus implicancias clínicas.
+    </p>
+  </div>
 </section>
+
+<hr class="section-divider">
 
 <!-- DOCENTE -->
 <section id="docente">
-
-<h2 class="section-title">Docente a cargo</h2>
-
-<div class="faculty-card">
-<div class="faculty-name">Florencia Adriana Macchioli</div>
-
-<p style="margin-top:10px;">
-Es Lic. en psicologia (UBA) y Dra. en Medicina (UBA). Espcialista en Psicoterapia Familiar (Fundación aiglé - Universidad Maimónides), Especialista en Clinica Sistémica - Relacional (Fundacion Familias y Parejas), Especialista en Psicodrama (Escuela de Psicodrama Verneto). Prof. Titular, Psicoterapia familiar, de pareja y grupos (Universidad de Belgrano) y Prof. Adjunta de esta materia. Docente de diversos posgrados, investigadora formada y Directora de proyectos UBACyT desde 2012, Instituto de investigaciones, facultad de psicologia (UBA)
-</p>
-
-</div>
-
+  <h2 class="section-title">Docente a cargo</h2>
+  <div class="faculty-card">
+    <div class="faculty-name">Florencia Adriana Macchioli</div>
+    <p>
+      Es Lic. en psicologia (UBA) y Dra. en Medicina (UBA). Espcialista en Psicoterapia Familiar (Fundación aiglé - Universidad Maimónides), Especialista en Clinica Sistémica - Relacional (Fundacion Familias y Parejas), Especialista en Psicodrama (Escuela de Psicodrama Verneto). Prof. Titular, Psicoterapia familiar, de pareja y grupos (Universidad de Belgrano) y Prof. Adjunta de esta materia. Docente de diversos posgrados, investigadora formada y Directora de proyectos UBACyT desde 2012, Instituto de investigaciones, facultad de psicologia (UBA)
+    </p>
+  </div>
 </section>
+
+<hr class="section-divider">
 
 <!-- DATOS -->
 <section>
-
-<h2 class="section-title">Datos del seminario</h2>
-
-<table>
-<tr>
-<th>Día</th>
-<th>Horario</th>
-<th>Modalidad</th>
-<th>Aula</th>
-</tr>
-
-<tr>
-<td>Martes</td>
-<td>14:30 – 16:00</td>
-<td>Presencial</td>
-<td>IN-119</td>
-</tr>
-
-</table>
-
+  <h2 class="section-title">Datos del seminario</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Día</th>
+          <th>Horario</th>
+          <th>Modalidad</th>
+          <th>Aula</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Martes</td>
+          <td>14:30 – 16:00</td>
+          <td>Presencial</td>
+          <td>IN-119</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
+
+<hr class="section-divider">
 
 <!-- CRONOGRAMA -->
 <section id="cronograma">
-
-<h2 class="section-title">Cronograma</h2>
-
-<div class="card">
-<p>
-<section id="cronograma">
-
-<h2 class="section-title">Cronograma del seminario</h2>
-
-<table class="crono-table">
-
-<thead>
-<tr>
-<th>Clases</th>
-<th>Fecha</th>
-<th>Temas</th>
-<th>Unidad</th>
-<th>Evaluaciones</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>1</td>
-<td>11/08</td>
-<td>Presentación. La familia desde las ciencias humanas: cruces disciplinares..</td>
-<td>1</td>
-<td></td>
-</tr>
-
-<tr>
-<td>2</td>
-<td>18/08</td>
-<td>La familia desde la historia de las disciplinas "psi" en la Argentina.  de grupos.</td>
-<td>1</td>
-<td></td>
-</tr>
-
-<tr>
-<td>3</td>
-<td>25/08</td>
-<td>Aproximaciones terapéuticas a la familia: pediatría, análisis individual, psicoterapia de niños, psicoterapia</td>
-<td>1</td>
-<td></td>
-</tr>
-
-<tr>
-<td>4</td>
-<td>1/09</td>
-<td>Panorama de la terapia familiar a nivel internacional. Historiografía de la terapia familiar en la Argentina.
-</td>
-<td>2</td>
-<td></td>
-</tr>
-
-<tr>
-<td>5</td>
-<td>8/09</td>
-<td>Instrucciones para la confección del informe de lectura. 
-</td>
-<td>2</td>
-<td></td>
-</tr>
-
-<tr>
-<td>6</td>
-<td>15/09</td>
-<td>Terapia familiar en la Argentina. La familia-grupo: Enrique Pichon-Rivière. Teoría de las relaciones objetales y dinamica de grupos. Conceptos centrales. Aportes de José Bleger. 
-</td>
-<td>3</td>
-<td></td>
-</tr>
-
-<tr>
-<td>7</td>
-<td>22/09</td>
-<td>Terapia familiar en la Argentina. La familia-sistema: Carlos Sluzki. La a interacción familiar; comunicación y neurosis. 
-</td>
-<td>3</td>
-<td>(1° parcial)</td>
-</tr>
-
-<tr>
-<td>8</td>
-<td>29/09</td>
-<td>Terapia familiar en la Argentina. La familia-estructura: Isidoro Berenstein. La estructura familiar inconsciente.
-</td>
-<td>4</td>
-<td></td>
-</tr>
-
-<tr>
-<td>9</td>
-<td>06/10</td>
-<td>Terapia familiar en la Argentina. La familia-comunidad: Jorge García Badaracco, Alfredo Canevaro. Los grupos multifamiliares en la psicosis; el abordaje trigeneracional.
-</td>
-<td>4</td>
-<td></td>
-</tr>
-
-<tr>
-<td>10</td>
-<td>13/10</td>
-<td>Terapia familiar y dictadura: institucionalización, profesionalización y prácticas.
-<td>4</td>
-<td></td>
-</tr>
-
-<tr>
-<td>11</td>
-<td>20/10</td>
-<td>Repaso / dudas
-</td>
-<td>5</td>
-<td></td>
-</tr>
-
-<tr>
-<td>12</td>
-<td>27/10</td>
-<td></td>
-<td></td>
-<td>ENTREGA - Trabajo Temático Domiciliario</td>
-</tr>
-
-<tr>
-<td>13</td>
-<td>03/11</td>
-<td></td>
-<td></td>
-<td>(2° parcial)</td>
-</tr>
-
-<tr>
-<td>14</td>
-<td>10/11</td>
-<td></td>
-<td></td>
-<td>RECUPERATORIOS - Trabajo Temático Domiciliario</td>
-</tr>
-
-<tr>
-<td>15</td>
-<td>17/11</td>
-<td>Evaluación del seminario.</td>
-<td></td>
-<td>DEVOLUCIÓN DE NOTAS</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</section>
-</p>
-</div>
-
+  <h2 class="section-title">Cronograma del seminario</h2>
+  <div class="table-wrap">
+    <table class="crono-table">
+      <thead>
+        <tr>
+          <th>Clases</th>
+          <th>Fecha</th>
+          <th>Temas</th>
+          <th>Unidad</th>
+          <th>Evaluaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>11/08</td>
+          <td>Presentación. La familia desde las ciencias humanas: cruces disciplinares..</td>
+          <td><span class="unit-pill">1</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>18/08</td>
+          <td>La familia desde la historia de las disciplinas "psi" en la Argentina.  de grupos.</td>
+          <td><span class="unit-pill">1</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>25/08</td>
+          <td>Aproximaciones terapéuticas a la familia: pediatría, análisis individual, psicoterapia de niños, psicoterapia</td>
+          <td><span class="unit-pill">1</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>1/09</td>
+          <td>Panorama de la terapia familiar a nivel internacional. Historiografía de la terapia familiar en la Argentina.</td>
+          <td><span class="unit-pill">2</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>8/09</td>
+          <td>Instrucciones para la confección del informe de lectura.</td>
+          <td><span class="unit-pill">2</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>15/09</td>
+          <td>Terapia familiar en la Argentina. La familia-grupo: Enrique Pichon-Rivière. Teoría de las relaciones objetales y dinamica de grupos. Conceptos centrales. Aportes de José Bleger.</td>
+          <td><span class="unit-pill">3</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>22/09</td>
+          <td>Terapia familiar en la Argentina. La familia-sistema: Carlos Sluzki. La a interacción familiar; comunicación y neurosis.</td>
+          <td><span class="unit-pill">3</span></td>
+          <td><span class="eval-pill">(1° parcial)</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>29/09</td>
+          <td>Terapia familiar en la Argentina. La familia-estructura: Isidoro Berenstein. La estructura familiar inconsciente.</td>
+          <td><span class="unit-pill">4</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>06/10</td>
+          <td>Terapia familiar en la Argentina. La familia-comunidad: Jorge García Badaracco, Alfredo Canevaro. Los grupos multifamiliares en la psicosis; el abordaje trigeneracional.</td>
+          <td><span class="unit-pill">4</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>13/10</td>
+          <td>Terapia familiar y dictadura: institucionalización, profesionalización y prácticas.</td>
+          <td><span class="unit-pill">4</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>20/10</td>
+          <td>Repaso / dudas</td>
+          <td><span class="unit-pill">5</span></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>27/10</td>
+          <td></td>
+          <td></td>
+          <td><span class="eval-pill">ENTREGA - Trabajo Temático Domiciliario</span></td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>03/11</td>
+          <td></td>
+          <td></td>
+          <td><span class="eval-pill">(2° parcial)</span></td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>10/11</td>
+          <td></td>
+          <td></td>
+          <td><span class="eval-pill">RECUPERATORIOS - Trabajo Temático Domiciliario</span></td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>17/11</td>
+          <td>Evaluación del seminario.</td>
+          <td></td>
+          <td><span class="eval-pill">DEVOLUCIÓN DE NOTAS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
-<h2 class="section-title">ANUNCIOS Y NOVEDADES</h2>
+<hr class="section-divider">
 
-<div class="card">
-<p>
-Aquí verás futuros anuncios respecto de la cursada. 
-</p>
-<p>Ante cualquier imprevisto con la descarga de material bibliografico o de la web se ruega notificar al siguiente numero: 1126473370 (Santi) ¡Gracias!</p>
-</div>
+<!-- ANUNCIOS Y NOVEDADES -->
+<section>
+  <h2 class="section-title">ANUNCIOS Y NOVEDADES</h2>
+  <div class="card notice-card">
+    <p>Aquí verás futuros anuncios respecto de la cursada.</p>
+    <p>Ante cualquier imprevisto con la descarga de material bibliografico o de la web se ruega notificar al siguiente numero: <strong>1126473370</strong> (Santi) ¡Gracias!</p>
+  </div>
+</section>
+
+<hr class="section-divider">
 
 <!-- MATERIALES -->
 <section id="materiales" class="materiales">
+  <h2 class="section-title">Materiales</h2>
 
-<h2 class="section-title">Materiales</h2>
+  <div class="materials-toolbar">
+    <input
+      type="search"
+      id="bibSearch"
+      class="search-input"
+      placeholder="Buscar por autor, título o año (ej.: Sluzki, Berenstein, 1968)..."
+      aria-label="Buscar bibliografía"
+    >
+    <button type="button" class="tool-btn" id="expandAllBtn">Expandir todo</button>
+    <button type="button" class="tool-btn" id="collapseAllBtn">Contraer todo</button>
+    <span class="search-count" id="searchCount"></span>
+  </div>
 
-
-<!-- PROGRAMAS -->
-<details open>
-<summary>Programa y calendario</summary>
-
-<li class="doc-item">
-      <a href="2025 1c - Cronograma seminario FM.pdf" target="_blank">
-        Cronograma 2026 descargable
-      </a>
-    </li>
-</ul>
-
-</details>
-
-<!-- BIBLIOGRAFIA -->
-<details>
-<summary>Trabajo Temático Domiciliario</summary>
-
- <li>
-  <details>
-    <summary>Tema 1: El grupo familiar desde las perspectivas de E. Pichon Riviére y el equipo de J. García Badaracco </summary>
+  <!-- PROGRAMAS -->
+  <details open>
+    <summary>Programa y calendario</summary>
     <ul>
-      <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
-</a></li>
-
-<li><a href="trabajo-tematico-esquema.docx" target="_blank" Class="link-blanco">Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO</a></li>
-          
-      <ul>
-  <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
-    Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
-  </a></li>
-
-  <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
-    Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
-  </a></li>
-
-  <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
-    Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014).
-  </a></li>
-
-  <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
-    García Badaracco, J., Proverbio, N. & Canevaro, A. (1970). Terapia familiar en comunidad terapéutica. Grupo familiar múltiple y grupo familiar nuclear. En Sluzki, C., Berenstein, I., Bleichmar, H. & Maldonado Allende, I. (Eds.), Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar (pp. 150-152). Buenos Aires
-  </a></li>
-
-  <li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">
-    Macchioli, F. (2009). La psicosis en la familia: modelo para armar. Jorge García Badaracco y la versión de algunos conceptos psicoanalíticos (1960-1979). En Actas de las Primeras Jornadas de Historia, Psicoanálisis y Filosofía, Vol. 1, Año 2009, CD ROM
-  </a></li>
-
-  <li><a href="macchioli_2010_pr_vincular.doc.doc" target="_blank">
-    Macchioli, F. (2010). El inconsciente vincular de Enrique Pichon-Rivière. Primeros desarrollos para el abordaje terapéutico familiar en la Argentina (1946-1977). Memorias del II Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVII Jornadas de Investigación, Facultad de Psicología, UBA, pp. 365-367
-  </a></li>
-
-  <li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">
-    Macchioli, F. (2013). “Comunidad terapéutica psicoanalítica, familia y valores en la Argentina de los setenta”. Memorias del V Congreso Internacional de Investigación y Práctica Profesional en Psicología, XX Jornadas de Investigación, Facultad de Psicología, UBA, CD ROM, pp. 148-152
-  </a></li>
-
-  <li><a href="macchioli_2013_epr_saberes_psi.pdf.pdf" target="_blank">
-    Macchioli, F. (2013). Enrique Pichon-Rivière y los saberes psi en la Argentina. Reflexiones sobre la conformación del vínculo entre la psiquiatría, el psicoanálisis y la psicología. Psychologia Latina, 4(1), pp. 9-16.
-  </a></li>
-
-  <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
-  </a></li>
-
-  <li class="doc-item">
-    <a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
-      Macchioli, F. (2017). Al sur de la frontera; itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina
-    </a>
-  </li>
-
-  <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
-    Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="Pichon Rivière 1960 - Empleo del Tofranil.pdf" target="_blank">
-    Pichon Rivière, E. (1985/1960). “Empleo del Tofranil en psicoterapia individual y grupal”. En El proceso grupal. Del psicoanálisis a la psicología social I. Buenos Aires: Nueva Visión.
-  </a></li>
-
-  <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
-    Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
-  </a></li>
-
-  <li><a href="Vezzetti_Pichon_Vinculo_Gestalt.pdf" target="_blank">
-    Vezzetti, H. (2002). Enrique Pichon Rivière, el vínculo y la Gestalt. Anuario de Investigaciones, Vol. 10, 443-449.
-  </a></li>
-
-  <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
-    Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI.
-  </a></li>
-</ul>
-    </details>   
-<details>
-<summary>Tema 2: Tema: La terapia de pareja según I. Berenstein y C. Sluzki (Buenos Aires, 1968)</summary>
-  
-<ul>
-      <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
-</a></li>
-
-<li><a href="trabajo-tematico-esquema.docx" target="_blank" Class="link-blanco">Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO</a></li>
-  
-  <ul> 
-  <li><a href="Berenstein 1968.pdf" target="_blank">
-    Berenstein, I. (1968). Psicoterapia de la pareja. Consideraciones sobre la psicoterapia de la pareja conyugal. Acta Psiquiátrica y Psicológica de América Latina, Vol. 14, 301-311.
-  </a></li>
-
-  <li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">
-    Berenstein, I. (2007). Clase 3. En Del ser al hacer. Buenos Aires: Paidos.
-  </a></li>
-
-  <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
-    Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
-  </a></li>
-
-  <li><a href="garcia_modulo_V_2.pdf" target="_blank">
-    García, L. (2017). La incidencia del estructuralismo francés en la psicología argentina (1964-1976). Módulo de la Unidad V. Segunda Parte. Buenos Aires: Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
-    Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
-  </a></li>
-
-  <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
-    Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li class="doc-item">
-    <a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
-      Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209
-    </a>
-  </li>
-
-  <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
-  </a></li>
-
-  <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
-10.	Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
-    Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
-    </a></li>
-
-  <li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">
-  Macchioli, F. & Lorea, M. (2011). Familia, disciplinas “psi” y valores a la luz de un caso clínico. Memorias del III Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVIII Jornadas de Investigación, Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">
-    Pachuk, C. y Friedler, R. (Coord.) (1998). Diccionario de psicoanálisis de las configuraciones vinculares. Buenos Aires: Ediciones Del Candil.
-  </a></li>
-
-  <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
-    Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
-    Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
-  </a></li>
-
-  <li><a href="Sluzki y Bleichmar 1968.pdf" target="_blank">
-    Sluzki, C. (1968). El enfoque interaccional en terapia de parejas. Acta Psiquiátrica y Psicológica de América Latina, Vol. 14, 323-334. [También en: Sluzki, C. (Ed.). (1975). Psicopatología y psicoterapia de la pareja. Buenos Aires: Nueva Visión].
-  </a></li>
-
-  <li><a href="SLUZKI - contexto de gestacion de teoria de la comunicacion humana.pdf" target="_blank">
-    Sluzki, C. (1993). El contexto de gestación de “Teoría de la Comunicación Humana”: Una reminiscencia personal. Cuadernos de Terapia Familiar (Madrid), Nº23/24, 19-26.
-  </a></li>
-
-  <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
-    Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
-  </a></li>
-
-  <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
-    Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
-    Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
-  </a></li>
-</ul>
-  </details>
-    
-  <li>
-  <details>
-    <summary>Tema 3: El abordaje familiar desde dos puntos de vista: I. Berenstein y A. Canevaro (Buenos Aires, 1970-1978).</summary>
-    <ul>
-       <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
-</a></li>
-
-<li><a href="trabajo-tematico-esquema.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
-</a></li>
-
-  <ul>
-  <li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">
-    Berenstein, I. (2007). Clase 3. En Del ser al hacer. Buenos Aires: Paidos.
-  </a></li>
-
-  <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
-    Berenstein, I. (1970). Familia y estructura familiar. Consideraciones clínicas, teóricas y técnicas. En Sluzki, C., Berenstein, I., Bleichmar, H. & Maldonado Allende, I. (Eds.), Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar (pp. 17-36). Buenos Aires: Acta. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
-    Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
-  </a></li>
-
-  <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
-    Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
-  </a></li>
-
-  <li><a href="terapia_familiar_2.pdf" target="_blank">
-    Canevaro, A. (1978). Un modelo de ficha clínica familiar, Terapia Familiar, Nº 2, 11-27. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="garcia_modulo_V_2.pdf" target="_blank">
-    García, L. (2017). La incidencia del estructuralismo francés en la psicología argentina (1964-1976). Módulo de la Unidad V. Segunda Parte. Buenos Aires: Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
-    Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="macchioli_2009_coterapia.doc.doc" target="_blank">
-    Macchioli, F. (2009). La coterapia en los inicios de la terapia familiar en la Argentina(1960-1979). En El padecimiento mental. Entre la salud y la enfermedad (pp.142-146), Buenos Aires: Asociación Argentina de Salud Mental.
-  </a></li>
-
-  <li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">
-    Macchioli, F. (2009). La psicosis en la familia: modelo para armar. Jorge García Badaracco y la versión de algunos conceptos psicoanalíticos (1960-1979). En Actas de las Primeras Jornadas de Historia, Psicoanálisis y Filosofía, Vol. 1, Año 2009, CD ROM
-  </a></li>
-
-  <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
-    Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209.
-  </a></li>
-
-  <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
-    Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">
-    Macchioli, F. (2013). “Comunidad terapéutica psicoanalítica, familia y valores en la Argentina de los setenta”. Memorias del V Congreso Internacional de Investigación y Práctica Profesional en Psicología, XX Jornadas de Investigación, Facultad de Psicología, UBA, CD ROM, pp. 148-152
-  </a></li>
-
-  <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
-  </a></li>
-
-  <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">
-    Macchioli, F. & Lorea, M. (2011). Familia, disciplinas “psi” y valores a la luz de un caso clínico. Memorias del III Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVIII Jornadas de Investigación, Facultad de Psicología, UBA
-  </a></li>
-
-  <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
-    Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
-  </a></li>
-
-  <li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">
-    Pachuk, C. y Friedler, R. (Coord.) (1998). Diccionario de psicoanálisis de las configuraciones vinculares. Buenos Aires: Ediciones Del Candil.
-  </a></li>
-
-  <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
-    Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
-    Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
-  </a></li>
-    
-  <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
-    Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
-  </a></li>
-
-  <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
-    Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
-    Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
-  </a></li>
-</ul>
-  </details>
-    
-  <li>
-  <details>
-    <summary>Tema 4: El doble vínculo según Carlos Sluzki (Buenos Aires, 1970)</summary>
-    <ul>
-      <ul>
-  <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
-    Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
-  </a></li>
-
-  <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
-    Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014). https://lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
-    Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
-  </a></li>
-
-  <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
-    Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209
-  </a></li>
-
-  <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
-    Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
-  </a></li>
-
-  <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
-    Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
-  </a></li>
-
-  <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
-    Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
-    Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
-  </a></li>
-
-  <li><a href="SLUZKI - (1973) El enfoque interaccional.pdf" target="_blank">
-    Sluzki, C. (1973). El enfoque interaccional como nueva perspectiva de la acción psiquiátrica. En Grimson, W. (Ed.). Nuevas perspectivas en salud mental. Instituciones y problemas. Buenos Aires: Nueva Visión
-  </a></li>
-
-  <li><a href="SLUZKI - contexto de gestacion de teoria de la comunicacion humana.pdf" target="_blank">
-    Sluzki, C. (1993). El contexto de gestación de “Teoría de la Comunicación Humana”: Una reminiscencia personal. Cuadernos de Terapia Familiar (Madrid), Nº23/24, 19-26.
-  </a></li>
-
-  <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
-    Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
-  </a></li>
-
-  <li><a href="Veron y Sluzki (1970), Comunicación y Neurosis.pdf" target="_blank">
-    Verón, E. & Sluzki, C. (1970). Cáp. 9 “Comunicación y neurosis”. En Comunicación y neurosis. Buenos Aires: Editorial del Instituto.
-  </a></li>
-
-  <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
-    Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
-  </a></li>
-</ul>
-
+      <li class="doc-item">
+        <a href="2025 1c - Cronograma seminario FM.pdf" target="_blank">
+          Cronograma 2026 descargable
+        </a>
+      </li>
     </ul>
   </details>
-   <li>
+
+  <!-- BIBLIOGRAFIA TRABAJO TEMÁTICO -->
   <details>
-    <summary>Tema 5:  El rol de los eventos científicos en la construcción de la Terapia Familiar en la Argentina (1965-1982)</summary>
-    <ul>
+    <summary>Trabajo Temático Domiciliario</summary>
 
-       <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
-</a></li>
+    <details>
+      <summary>Tema 1: El grupo familiar desde las perspectivas de E. Pichon Riviére y el equipo de J. García Badaracco</summary>
+      <ul>
+        <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
+        </a></li>
+        <li><a href="trabajo-tematico-esquema.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
+        </a></li>
+        <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
+          Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
+        </a></li>
+        <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
+          Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
+        </a></li>
+        <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
+          Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014).
+        </a></li>
+        <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
+          García Badaracco, J., Proverbio, N. &amp; Canevaro, A. (1970). Terapia familiar en comunidad terapéutica. Grupo familiar múltiple y grupo familiar nuclear. En Sluzki, C., Berenstein, I., Bleichmar, H. &amp; Maldonado Allende, I. (Eds.), Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar (pp. 150-152). Buenos Aires
+        </a></li>
+        <li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">
+          Macchioli, F. (2009). La psicosis en la familia: modelo para armar. Jorge García Badaracco y la versión de algunos conceptos psicoanalíticos (1960-1979). En Actas de las Primeras Jornadas de Historia, Psicoanálisis y Filosofía, Vol. 1, Año 2009, CD ROM
+        </a></li>
+        <li><a href="macchioli_2010_pr_vincular.doc.doc" target="_blank">
+          Macchioli, F. (2010). El inconsciente vincular de Enrique Pichon-Rivière. Primeros desarrollos para el abordaje terapéutico familiar en la Argentina (1946-1977). Memorias del II Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVII Jornadas de Investigación, Facultad de Psicología, UBA, pp. 365-367
+        </a></li>
+        <li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">
+          Macchioli, F. (2013). “Comunidad terapéutica psicoanalítica, familia y valores en la Argentina de los setenta”. Memorias del V Congreso Internacional de Investigación y Práctica Profesional en Psicología, XX Jornadas de Investigación, Facultad de Psicología, UBA, CD ROM, pp. 148-152
+        </a></li>
+        <li><a href="macchioli_2013_epr_saberes_psi.pdf.pdf" target="_blank">
+          Macchioli, F. (2013). Enrique Pichon-Rivière y los saberes psi en la Argentina. Reflexiones sobre la conformación del vínculo entre la psiquiatría, el psicoanálisis y la psicología. Psychologia Latina, 4(1), pp. 9-16.
+        </a></li>
+        <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
+        </a></li>
+        <li class="doc-item"><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
+          Macchioli, F. (2017). Al sur de la frontera; itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina
+        </a></li>
+        <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
+          Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="Pichon Rivière 1960 - Empleo del Tofranil.pdf" target="_blank">
+          Pichon Rivière, E. (1985/1960). “Empleo del Tofranil en psicoterapia individual y grupal”. En El proceso grupal. Del psicoanálisis a la psicología social I. Buenos Aires: Nueva Visión.
+        </a></li>
+        <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
+          Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
+        </a></li>
+        <li><a href="Vezzetti_Pichon_Vinculo_Gestalt.pdf" target="_blank">
+          Vezzetti, H. (2002). Enrique Pichon Rivière, el vínculo y la Gestalt. Anuario de Investigaciones, Vol. 10, 443-449.
+        </a></li>
+        <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
+          Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI.
+        </a></li>
+      </ul>
+    </details>
 
-<li><a href="trabajo-tematico-esquema.docx" target="_blank" Class="link-blanco">
-Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
-</a></li>
-          
-     <ul>
-  <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
-    Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
-  </a></li>
+    <details>
+      <summary>Tema 2: Tema: La terapia de pareja según I. Berenstein y C. Sluzki (Buenos Aires, 1968)</summary>
+      <ul>
+        <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
+        </a></li>
+        <li><a href="trabajo-tematico-esquema.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
+        </a></li>
+        <li><a href="Berenstein 1968.pdf" target="_blank">
+          Berenstein, I. (1968). Psicoterapia de la pareja. Consideraciones sobre la psicoterapia de la pareja conyugal. Acta Psiquiátrica y Psicológica de América Latina, Vol. 14, 301-311.
+        </a></li>
+        <li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">
+          Berenstein, I. (2007). Clase 3. En Del ser al hacer. Buenos Aires: Paidos.
+        </a></li>
+        <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
+          Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
+        </a></li>
+        <li><a href="garcia_modulo_V_2.pdf" target="_blank">
+          García, L. (2017). La incidencia del estructuralismo francés en la psicología argentina (1964-1976). Módulo de la Unidad V. Segunda Parte. Buenos Aires: Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
+          Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
+        </a></li>
+        <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
+          Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
+        </a></li>
+        <li class="doc-item"><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
+          Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209
+        </a></li>
+        <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
+        </a></li>
+        <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
+          10. Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
+          Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
+        </a></li>
+        <li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">
+          Macchioli, F. &amp; Lorea, M. (2011). Familia, disciplinas “psi” y valores a la luz de un caso clínico. Memorias del III Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVIII Jornadas de Investigación, Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">
+          Pachuk, C. y Friedler, R. (Coord.) (1998). Diccionario de psicoanálisis de las configuraciones vinculares. Buenos Aires: Ediciones Del Candil.
+        </a></li>
+        <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
+          Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
+          Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
+        </a></li>
+        <li><a href="Sluzki y Bleichmar 1968.pdf" target="_blank">
+          Sluzki, C. (1968). El enfoque interaccional en terapia de parejas. Acta Psiquiátrica y Psicológica de América Latina, Vol. 14, 323-334. [También en: Sluzki, C. (Ed.). (1975). Psicopatología y psicoterapia de la pareja. Buenos Aires: Nueva Visión].
+        </a></li>
+        <li><a href="SLUZKI - contexto de gestacion de teoria de la comunicacion humana.pdf" target="_blank">
+          Sluzki, C. (1993). El contexto de gestación de “Teoría de la Comunicación Humana”: Una reminiscencia personal. Cuadernos de Terapia Familiar (Madrid), Nº23/24, 19-26.
+        </a></li>
+        <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
+          Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
+        </a></li>
+        <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
+          Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
+          Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
+        </a></li>
+      </ul>
+    </details>
 
-  <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
-    Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
-  </a></li>
+    <details>
+      <summary>Tema 3: El abordaje familiar desde dos puntos de vista: I. Berenstein y A. Canevaro (Buenos Aires, 1970-1978).</summary>
+      <ul>
+        <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
+        </a></li>
+        <li><a href="trabajo-tematico-esquema.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
+        </a></li>
+        <li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">
+          Berenstein, I. (2007). Clase 3. En Del ser al hacer. Buenos Aires: Paidos.
+        </a></li>
+        <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
+          Berenstein, I. (1970). Familia y estructura familiar. Consideraciones clínicas, teóricas y técnicas. En Sluzki, C., Berenstein, I., Bleichmar, H. &amp; Maldonado Allende, I. (Eds.), Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar (pp. 17-36). Buenos Aires: Acta. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
+          Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
+        </a></li>
+        <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
+          Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
+        </a></li>
+        <li><a href="terapia_familiar_2.pdf" target="_blank">
+          Canevaro, A. (1978). Un modelo de ficha clínica familiar, Terapia Familiar, Nº 2, 11-27. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="garcia_modulo_V_2.pdf" target="_blank">
+          García, L. (2017). La incidencia del estructuralismo francés en la psicología argentina (1964-1976). Módulo de la Unidad V. Segunda Parte. Buenos Aires: Facultad de Psicología, UBA. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
+          Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="macchioli_2009_coterapia.doc.doc" target="_blank">
+          Macchioli, F. (2009). La coterapia en los inicios de la terapia familiar en la Argentina(1960-1979). En El padecimiento mental. Entre la salud y la enfermedad (pp.142-146), Buenos Aires: Asociación Argentina de Salud Mental.
+        </a></li>
+        <li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">
+          Macchioli, F. (2009). La psicosis en la familia: modelo para armar. Jorge García Badaracco y la versión de algunos conceptos psicoanalíticos (1960-1979). En Actas de las Primeras Jornadas de Historia, Psicoanálisis y Filosofía, Vol. 1, Año 2009, CD ROM
+        </a></li>
+        <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
+          Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209.
+        </a></li>
+        <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
+          Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">
+          Macchioli, F. (2013). “Comunidad terapéutica psicoanalítica, familia y valores en la Argentina de los setenta”. Memorias del V Congreso Internacional de Investigación y Práctica Profesional en Psicología, XX Jornadas de Investigación, Facultad de Psicología, UBA, CD ROM, pp. 148-152
+        </a></li>
+        <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
+        </a></li>
+        <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">
+          Macchioli, F. &amp; Lorea, M. (2011). Familia, disciplinas “psi” y valores a la luz de un caso clínico. Memorias del III Congreso Internacional de Investigación y Práctica Profesional en Psicología, XVIII Jornadas de Investigación, Facultad de Psicología, UBA
+        </a></li>
+        <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
+          Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
+        </a></li>
+        <li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">
+          Pachuk, C. y Friedler, R. (Coord.) (1998). Diccionario de psicoanálisis de las configuraciones vinculares. Buenos Aires: Ediciones Del Candil.
+        </a></li>
+        <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
+          Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
+          Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
+        </a></li>
+        <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
+          Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
+        </a></li>
+        <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
+          Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
+          Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
+        </a></li>
+      </ul>
+    </details>
 
-  <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
-    Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014). https://lafamiliapsi.vercel.app/
-  </a></li>
+    <details>
+      <summary>Tema 4: El doble vínculo según Carlos Sluzki (Buenos Aires, 1970)</summary>
+      <ul>
+        <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
+          Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
+        </a></li>
+        <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
+          Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014). https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
+          Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
+        </a></li>
+        <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
+          Macchioli, F. (2012). Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina. Acta Psiquiátrica y Psicológica de América Latina, vol. 58(3), pp. 201-209
+        </a></li>
+        <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
+          Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). La familia entre la neurosis y la comunicación. Reflexiones históricas sobre psicoanálisis, sistema y estructura. En García, L.; Macchioli, F. y Talak, A. (2014). El niño y la familia en la psicología argentina, 1900-1970. Perspectivas históricas y cruces disciplinares (pp. 163-215). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
+        </a></li>
+        <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
+          Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
+        </a></li>
+        <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
+          Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
+          Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
+        </a></li>
+        <li><a href="SLUZKI - (1973) El enfoque interaccional.pdf" target="_blank">
+          Sluzki, C. (1973). El enfoque interaccional como nueva perspectiva de la acción psiquiátrica. En Grimson, W. (Ed.). Nuevas perspectivas en salud mental. Instituciones y problemas. Buenos Aires: Nueva Visión
+        </a></li>
+        <li><a href="SLUZKI - contexto de gestacion de teoria de la comunicacion humana.pdf" target="_blank">
+          Sluzki, C. (1993). El contexto de gestación de “Teoría de la Comunicación Humana”: Una reminiscencia personal. Cuadernos de Terapia Familiar (Madrid), Nº23/24, 19-26.
+        </a></li>
+        <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
+          Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
+        </a></li>
+        <li><a href="Veron y Sluzki (1970), Comunicación y Neurosis.pdf" target="_blank">
+          Verón, E. &amp; Sluzki, C. (1970). Cáp. 9 “Comunicación y neurosis”. En Comunicación y neurosis. Buenos Aires: Editorial del Instituto.
+        </a></li>
+        <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">
+          Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/
+        </a></li>
+      </ul>
+    </details>
 
-  <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
-    Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
-  </a></li>
-
-  <li><a href="macchioli 2010 - mitos y olvidos de la TFA.doc.pdf" target="_blank">
-    Macchioli, F. (2010). Entre mitos y olvidos. Historia y epistemología de la terapia familiar argentina. En Actas del XI Encuentro Argentino de Historia de la Psiquiatría, la Psicología y el Psicoanálisis, Volúmen 11 (2010) pp. 293-303.
-  </a></li>
-
-  <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
-    Acta Psiquiatría (2012) - Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina
-  </a></li>
-
-  <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
-    Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
-  </a></li>
-
-  <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
-    Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
-  </a></li>
-
-  <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
-    Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
-  </a></li>
-
-  <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
-    Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
-  </a></li>
-
-  <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
-    Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
-  </a></li>
-
-  <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
-    Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
-  </a></li>
-
-  <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
-    Sluzki, C., Berenstein, I., Bleichmar, H. & Maldonado Allende, I. (Eds.). (1970). Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar. Buenos Aires
-  </a></li>
-
-  <li><a href="1965, Coloquio Acta familia y enfermedad mental.pdf" target="_blank">
-    VV.AA. (1965). Coloquio ACTA. Familia y enfermedad mental. Acta Psiquiátrica y Psicológica de América Latina, Vol. 11, Nº3, 199-203.
-  </a></li>
-
-  <li>
-    <a href="actas_2do_congreso_argentino_de_patologia_del_grupo_familiar.pdf" target="_blank">
-      VV.AA. (1983). Actas II Congreso Argentino de Terapia Familiar. Buenos Aires: Ediciones Cinco. https://lafamiliapsi.vercel.app/ Especialmente: Índice, Editorial, Palabras de apertura (pp.7-15).
-    </a>
-  </li>
-
-  <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
-    Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
-  </a></li>
-</ul>
+    <details>
+      <summary>Tema 5: El rol de los eventos científicos en la construcción de la Terapia Familiar en la Argentina (1965-1982)</summary>
+      <ul>
+        <li><a href="trabajo-tematico-bibliografia.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - BIBLIOGRAFÍA DE LAS OPCIONES
+        </a></li>
+        <li><a href="trabajo-tematico-esquema.docx" target="_blank" class="link-blanco">
+          Trabajo Temático Domiciliario - LLENAR ESQUEMA CON TEMA SELECCIONADO
+        </a></li>
+        <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">
+          Buchbinder, P. (2005). Cap 8 “La renovación universitaria:1955-1966”, Cap. 9 “La universidad entre la politización, la masificación y las dictaduras”. En Historia de las Universidades Argentinas (pp. 169-213). Buenos Aires: Sudamericana.
+        </a></li>
+        <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">
+          Canevaro, A. (1996). Recuerdos de un terapeuta familiar en la Argentina. Cuadernos de Terapia Familiar, Invierno 1996, Año X, Madrid: Editorial Stirpe.
+        </a></li>
+        <li><a href="Modulo_3_Dafgal_y_Vezzetti.pdf" target="_blank">
+          Dagfal, A.; Vezzetti, H. (2008). Psicología, psiquiatría y salud mental. Módulo de la unidad III: Cát. I de Historia de la Psicología, Facultad de Psicología, UBA (revisión M. Borinsky, 2014). https://lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">
+          Glasserman, M. R., Martínez, A. (s/f). Modelo Sistémico. Tratado de actualización en Psiquiatría. Buenos Aires: Editorial Sciens.
+        </a></li>
+        <li><a href="macchioli 2010 - mitos y olvidos de la TFA.doc.pdf" target="_blank">
+          Macchioli, F. (2010). Entre mitos y olvidos. Historia y epistemología de la terapia familiar argentina. En Actas del XI Encuentro Argentino de Historia de la Psiquiatría, la Psicología y el Psicoanálisis, Volúmen 11 (2010) pp. 293-303.
+        </a></li>
+        <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">
+          Acta Psiquiatría (2012) - Terapia Familiar y Teoría de la Comunicación Humana en Acta Psiquiátrica y Psicológica de América Latina
+        </a></li>
+        <li><a href="macchioli_inicios_de_la _tf_en_argentina_original _2012_ v12_n1_a16.pdf" target="_blank">
+          Macchioli, F. (2012). Inicios de la Terapia Familiar en la Argentina. 1960-1979. Estudos e Pesquisas em Psicología, Universidade do estado do Rio de Janeiro, vol. 12(1), Maio 2012, pp. 274-287. En: https://www.lafamiliapsi.vercel.app/
+        </a></li>
+        <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">
+          Macchioli, F. (2014). El surgimiento de los tratamientos familiares en la Argentina: ámbitos públicos, ámbitos privados y disciplinas “psi”. En Dossier “Historias de la psicoterapia infantil y los tratamientos familiares en la Argentina”, Revista Generaciones, pp. 179-194
+        </a></li>
+        <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">
+          Macchioli, F. (2017). “Al sur de la frontera, al oeste del sol. Itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (1948-1988)”. En Macchioli, F. A.; García, L. N.; Benítez, S. M.; Briolotti, A.; Cardaci, G.; Molinari, V. (2017). Itinerarios de la Psicología. Circulación de saberes y prácticas en la Argentina del siglo XX. (pp. 157-198). Buenos Aires: Miño y Dávila
+        </a></li>
+        <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">
+          Pagano, N. (2004). Cap. “Las ciencias sociales durante la dictadura argentina (1976-1981)”. Devoto, F y Pagano, N. (Eds.) (2004). En La historiografía académica y la historiografía militante en Argentina y Uruguay (pp. 159-169). Buenos Aires: Biblos.
+        </a></li>
+        <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">
+          Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur
+        </a></li>
+        <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">
+          Sluzki, C. (1997). Prólogo. En Droeven, J. (Ed.), Más allá de pactos y traiciones. Buenos Aires: Paidós.
+        </a></li>
+        <li><a href="actas_1_congreso_patologia_terapeutica_grupo_familiar.pdf" target="_blank">
+          Sluzki, C., Berenstein, I., Bleichmar, H. &amp; Maldonado Allende, I. (Eds.). (1970). Patología y terapéutica del grupo familiar. Actas del Primer Congreso Argentino de Psicopatología del Grupo Familiar. Buenos Aires
+        </a></li>
+        <li><a href="1965, Coloquio Acta familia y enfermedad mental.pdf" target="_blank">
+          VV.AA. (1965). Coloquio ACTA. Familia y enfermedad mental. Acta Psiquiátrica y Psicológica de América Latina, Vol. 11, Nº3, 199-203.
+        </a></li>
+        <li><a href="actas_2do_congreso_argentino_de_patologia_del_grupo_familiar.pdf" target="_blank">
+          VV.AA. (1983). Actas II Congreso Argentino de Terapia Familiar. Buenos Aires: Ediciones Cinco. https://lafamiliapsi.vercel.app/ Especialmente: Índice, Editorial, Palabras de apertura (pp.7-15).
+        </a></li>
+        <li><a href="Vezzeti_psicologia_comunismo_cap2.pdf" target="_blank">
+          Vezzetti, H. (2016). Interludio. Londres, 1948. En Psiquiatría, psicoanálisis y cultura comunista. Buenos Aires: Siglo XXI. https://lafamiliapsi.vercel.app/
+        </a></li>
+      </ul>
+    </details>
   </details>
 
-</details>
-</li>
-</li>
-</details>
+  <!-- REVISTAS -->
+  <h3 class="materials-subhead">Revistas Terapia Familiar</h3>
+  <details>
+    <summary>Revista Terapia Familiar 1 a 21</summary>
+    <ul>
+      <li><a href="Terapia familiar 1.pdf" target="_blank">Terapia familiar 1</a></li>
+      <li><a href="Terapia familiar 2.pdf" target="_blank">Terapia familiar 2</a></li>
+      <li><a href="Terapia familiar 3.pdf" target="_blank">Terapia familiar 3</a></li>
+      <li><a href="Terapia familiar 4.pdf" target="_blank">Terapia familiar 4</a></li>
+      <li><a href="Terapia familiar 5.pdf" target="_blank">Terapia familiar 5</a></li>
+      <li><a href="Terapia familiar 6.pdf" target="_blank">Terapia familiar 6</a></li>
+      <li><a href="Terapia familiar 7-8.pdf" target="_blank">Terapia familiar 7-8</a></li>
+      <li><a href="Terapia familiar 9.pdf" target="_blank">Terapia familiar 9</a></li>
+      <li><a href="Terapia familiar 10.pdf" target="_blank">Terapia familiar 10</a></li>
+      <li><a href="Terapia familiar 11.pdf" target="_blank">Terapia familiar 11</a></li>
+      <li><a href="Terapia familiar 12.pdf" target="_blank">Terapia familiar 12</a></li>
+      <li><a href="Terapia familiar 13-14.pdf" target="_blank">Terapia familiar 13-14</a></li>
+      <li><a href="Terapia familiar 15.pdf" target="_blank">Terapia familiar 15</a></li>
+      <li><a href="Terapia familiar 16.pdf" target="_blank">Terapia familiar 16</a></li>
+      <li><a href="Terapia familiar 17.pdf" target="_blank">Terapia familiar 17</a></li>
+      <li><a href="Terapia familiar 18.pdf" target="_blank">Terapia familiar 18</a></li>
+      <li><a href="Terapia familiar 19.pdf" target="_blank">Terapia familiar 19</a></li>
+      <li><a href="Terapia familiar 20.pdf" target="_blank">Terapia familiar 20</a></li>
+      <li><a href="Terapia familiar 21.pdf" target="_blank">Terapia familiar 21</a></li>
+    </ul>
+  </details>
 
-<h2>Revistas Terapia Familiar</h2>
+  <!-- OPTATIVA -->
+  <h3 class="materials-subhead">Biblografia Optativa y recomendada</h3>
+  <details>
+    <summary>Ver bibliografía completa</summary>
+    <ul>
+      <li><a href="1965, Coloquio Acta familia y enfermedad mental.pdf" target="_blank">1965, Coloquio Acta familia y enfermedad mental</a></li>
+      <li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">Acta Psiquiatría (2012) - Terapia Familiar y Teoría de la Comunicación Humana</a></li>
+      <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">Al sur de la frontera; itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (2017)</a></li>
+      <li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">Al sur de la frontera, al oeste del sol - Macchioli (2017)</a></li>
+      <li><a href="Fraser - Capitalismo Canibal.pdf" target="_blank">Capitalismo Canibal - Fraser</a></li>
+      <li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">Comunidad terapéutica psicoanalítica, familia y valores en Argentina - Macchioli (2013)</a></li>
+      <li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">Del ser al hacer - I. Berenstein (2007)</a></li>
+      <li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">Diccionario de psicoanálisis de las configuraciones vinculares - Berenstein &amp; Puget (1998)</a></li>
+      <li><a href="DROEVEN - Mas alla de pactos y traiciones.pdf" target="_blank">Más allá de pactos y traiciones - Droeven</a></li>
+      <li><a href="SLUZKI - (1973) El enfoque interaccional.pdf" target="_blank">El enfoque interaccional - Sluzki</a></li>
+      <li><a href="Sluzki y Bleichmar 1968.pdf" target="_blank">El enfoque interaccional en terapia de pareja - Sluzki y Bleichmar (1968)</a></li>
+      <li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">17. Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/</a></li>
+      <li><a href="macchioli_2013_epr_saberes_psi.pdf.pdf" target="_blank">EPR y saberes psi</a></li>
+      <li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">Familia, disciplinas y valores - Macchioli &amp; Lorea</a></li>
+      <li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">Glasserman y Martínez - Tratado de actualización en psiquiatría</a></li>
+      <li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">Historia de las universidades argentinas - Buchbinder</a></li>
+      <li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur</a></li>
+      <li><a href="Macchioli - JGB y la terapia multifamiliar psicoanalítica.pdf" target="_blank">Jorge García Badaracco y la terapia multifamiliar psicoanalitica - Macchioli</a></li>
+      <li><a href="macchioli_2009_coterapia.doc.doc" target="_blank">La coterapia en los inicios de la terapia familiar en Argentina</a></li>
+      <li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">La familia entre la neurosis y la comunicación - Macchioli (2014)</a></li>
+      <li><a href="GAGLIANO - La maquina ingobernable - cuadro.pdf" target="_blank">La Maquina Ingobernable - Gagliano</a></li>
+      <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">La historiografía académica y la historiografía militante - Devoto y Pagano</a></li>
+      <li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">La historiografía académica y la historiografía militante en Argentina y Uruguay</a></li>
+      <li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">La psicosis en la familia: modelo para armar - García Badaracco</a></li>
+      <li><a href="Macchioli - Sluzki, C (inglés).pdf" target="_blank">Macchioli - Sluzki (ingles)</a></li>
+      <li><a href="macchioli 2010 - mitos y olvidos de la TFA.doc.pdf" target="_blank">Mitos y olvidos de la TFA - Macchioli (2010)</a></li>
+      <li><a href="Pichon Rivière 1960 - Empleo del Tofranil.pdf" target="_blank">Pichon Rivière, E. (1985/1960). “Empleo del Tofranil en psicoterapia individual y grupal”. En El proceso grupal. Del psicoanálisis a la psicología social I. Buenos Aires: Nueva Visión.</a></li>
+      <li><a href="macchioli_2010_pr_vincular.doc.doc" target="_blank">PR y el ICC vincular de Enrique Pichon Rivière</a></li>
+      <li><a href="Berenstein 1968.pdf" target="_blank">Psicoterapia de la pareja - I. Berenstein (1968)</a></li>
+      <li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">Recuerdos de un terapeuta familiar en Argentina - Canevaro</a></li>
+      <li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">Sluzki (1997) - Prólogo Más allá de pactos</a></li>
+      <li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">Surgimiento de los tratamientos familiares en Argentina</a></li>
+    </ul>
+  </details>
 
-<details>
-  <summary>Revista Terapia Familiar 1 a 21</summary>
-  <ul>
-    <li><a href="Terapia familiar 1.pdf" target="_blank">Terapia familiar 1</a></li>
-    <li><a href="Terapia familiar 2.pdf" target="_blank">Terapia familiar 2</a></li>
-    <li><a href="Terapia familiar 3.pdf" target="_blank">Terapia familiar 3</a></li>
-    <li><a href="Terapia familiar 4.pdf" target="_blank">Terapia familiar 4</a></li>
-    <li><a href="Terapia familiar 5.pdf" target="_blank">Terapia familiar 5</a></li>
-    <li><a href="Terapia familiar 6.pdf" target="_blank">Terapia familiar 6</a></li>
-    <li><a href="Terapia familiar 7-8.pdf" target="_blank">Terapia familiar 7-8</a></li>
-    <li><a href="Terapia familiar 9.pdf" target="_blank">Terapia familiar 9</a></li>
-    <li><a href="Terapia familiar 10.pdf" target="_blank">Terapia familiar 10</a></li>
-    <li><a href="Terapia familiar 11.pdf" target="_blank">Terapia familiar 11</a></li>
-    <li><a href="Terapia familiar 12.pdf" target="_blank">Terapia familiar 12</a></li>
-    <li><a href="Terapia familiar 13-14.pdf" target="_blank">Terapia familiar 13-14</a></li>
-    <li><a href="Terapia familiar 15.pdf" target="_blank">Terapia familiar 15</a></li>
-    <li><a href="Terapia familiar 16.pdf" target="_blank">Terapia familiar 16</a></li>
-    <li><a href="Terapia familiar 17.pdf" target="_blank">Terapia familiar 17</a></li>
-    <li><a href="Terapia familiar 18.pdf" target="_blank">Terapia familiar 18</a></li>
-    <li><a href="Terapia familiar 19.pdf" target="_blank">Terapia familiar 19</a></li>
-    <li><a href="Terapia familiar 20.pdf" target="_blank">Terapia familiar 20</a></li>
-    <li><a href="Terapia familiar 21.pdf" target="_blank">Terapia familiar 21</a></li>
-  </ul>
-</details>
-
-
-  
-<h2>Biblografia Optativa y recomendada</h2>
-
-<details>
-  <summary>Ver bibliografía completa</summary>
-  <ul>
-
-   <li><a href="1965, Coloquio Acta familia y enfermedad mental.pdf" target="_blank">1965, Coloquio Acta familia y enfermedad mental</a></li>
-
-<li><a href="macchioli_2012_acta_psiquiatria.pdf.pdf" target="_blank">Acta Psiquiatría (2012) - Terapia Familiar y Teoría de la Comunicación Humana</a></li>
-
-<li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">Al sur de la frontera; itinerarios de la terapia familiar entre Estados Unidos, Italia y Argentina (2017)</a></li>
-
-<li><a href="macchioli_2017_sur_frontera.pdf.pdf" target="_blank">Al sur de la frontera, al oeste del sol - Macchioli (2017)</a></li>
-
-<li><a href="Fraser - Capitalismo Canibal.pdf" target="_blank">Capitalismo Canibal - Fraser</a></li>
-
-<li><a href="macchioli_2013_comunidad_terapeutica.doc.doc" target="_blank">Comunidad terapéutica psicoanalítica, familia y valores en Argentina - Macchioli (2013)</a></li>
-
-<li><a href="Berenstein (2007) Cap 3 Del ser al hacer.pdf" target="_blank">Del ser al hacer - I. Berenstein (2007)</a></li>
-
-<li><a href="Diccionario de psicoanálisis de las configuraciones vinculares.pdf" target="_blank">Diccionario de psicoanálisis de las configuraciones vinculares - Berenstein & Puget (1998)</a></li>
-
-<li><a href="DROEVEN - Mas alla de pactos y traiciones.pdf" target="_blank">Más allá de pactos y traiciones - Droeven</a></li>
-
-<li><a href="SLUZKI - (1973) El enfoque interaccional.pdf" target="_blank">El enfoque interaccional - Sluzki</a></li>
-
-<li><a href="Sluzki y Bleichmar 1968.pdf" target="_blank">El enfoque interaccional en terapia de pareja - Sluzki y Bleichmar (1968)</a></li>
-
-<li><a href="Visacovsky_El Lanus_2.pdf" target="_blank">17.	Visacovsky, S. (2002). Cap. 2 “El origen del lanus: la consagración de una perpetua ruptura psiquiatrica y política”. En El Lanús. Memoria y política en la construcción de una tradición psiquiátrica y psicoanalítica argentina. Buenos Aires: Alianza. https://lafamiliapsi.vercel.app/</a></li> 
-
-<li><a href="macchioli_2013_epr_saberes_psi.pdf.pdf" target="_blank">EPR y saberes psi</a></li>
-
-<li><a href="MACCHIOLI LOREA - Familia disciplinas psi y valores - trabajo final.doc.pdf" target="_blank">Familia, disciplinas y valores - Macchioli & Lorea</a></li>
-
-<li><a href="GLASSERMAN Y MARTINEZ - TRATADO DE ACTUALIZACION EN PSIQUIATRIA.pdf" target="_blank">Glasserman y Martínez - Tratado de actualización en psiquiatría</a></li>
-
-<li><a href="BUCHBINDER-Historia-de-Las-Universidades-Argentinas.pdf" target="_blank">Historia de las universidades argentinas - Buchbinder</a></li>
-
-<li><a href="SIGAL -Intelectuales-y-Poder-en-La-Decada-Del-Sesenta.pdf" target="_blank">Sigal, S. (1991). Cap. 2 “Los nuevos tiempos”. En Intelectuales y poder en la década del sesenta (pp. 83-123). Buenos Aires: Puntosur</a></li>
-
-<li><a href="Macchioli - JGB y la terapia multifamiliar psicoanalítica.pdf" target="_blank">Jorge García Badaracco y la terapia multifamiliar psicoanalitica - Macchioli</a></li>
-
-<li><a href="macchioli_2009_coterapia.doc.doc" target="_blank">La coterapia en los inicios de la terapia familiar en Argentina</a></li>
-
-<li><a href="macchioli_2014_flia_neurosis.pdf.pdf" target="_blank">La familia entre la neurosis y la comunicación - Macchioli (2014)</a></li>
-
-<li><a href="GAGLIANO - La maquina ingobernable - cuadro.pdf" target="_blank">La Maquina Ingobernable - Gagliano</a></li>
-
-<li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">La historiografía académica y la historiografía militante - Devoto y Pagano</a></li>
-
-<li><a href="DEVOTO Y PAGANO - La-Historiografia-Academica-y-La-Historiografia-Militante-en-Argentina-y-Uruguay.pdf" target="_blank">La historiografía académica y la historiografía militante en Argentina y Uruguay</a></li>
-
-<li><a href="macchioli_2009_modelo_armar.doc.doc" target="_blank">La psicosis en la familia: modelo para armar - García Badaracco</a></li>
-
-<li><a href="Macchioli - Sluzki, C (inglés).pdf" target="_blank">Macchioli - Sluzki (ingles)</a></li>
-
-<li><a href="macchioli 2010 - mitos y olvidos de la TFA.doc.pdf" target="_blank">Mitos y olvidos de la TFA - Macchioli (2010)</a></li>
-
-<li><a href="Pichon Rivière 1960 - Empleo del Tofranil.pdf" target="_blank"> Pichon Rivière, E. (1985/1960). “Empleo del Tofranil en psicoterapia individual y grupal”. En El proceso grupal. Del psicoanálisis a la psicología social I. Buenos Aires: Nueva Visión.</a></li>
-
-<li><a href="macchioli_2010_pr_vincular.doc.doc" target="_blank">PR y el ICC vincular de Enrique Pichon Rivière</a></li>
-
-<li><a href="Berenstein 1968.pdf" target="_blank">Psicoterapia de la pareja - I. Berenstein (1968)</a></li>
-
-<li><a href="CANEVARO - recuerdos de un terapeuta fliar en arg.pdf" target="_blank">Recuerdos de un terapeuta familiar en Argentina - Canevaro</a></li>
-
-<li><a href="Sluzki 1997 - Prologo Mas alla de pactos.pdf" target="_blank">Sluzki (1997) - Prólogo Más allá de pactos</a></li>
-
-<li><a href="macchioli_generaciones_2014.pdf.pdf" target="_blank">Surgimiento de los tratamientos familiares en Argentina</a></li>
-
-  </ul>
-</details>
-
-<!-- VISOR PDF -->
-<div id="docViewer" class="doc-viewer" hidden>
-<div class="doc-viewer__bar">
-<strong id="docTitle">Documento</strong>
-<button id="closeDoc">Cerrar</button>
-</div>
-<iframe id="docFrame"></iframe>
-</div>
-
+  <!-- VISOR PDF -->
+  <div id="docViewer" class="doc-viewer" hidden>
+    <div class="doc-viewer__bar">
+      <strong id="docTitle">Documento</strong>
+      <button type="button" id="closeDoc">Cerrar</button>
+    </div>
+    <iframe id="docFrame" title="Visor de documento"></iframe>
+  </div>
 </section>
 
+<button type="button" class="back-to-top" id="backToTop" aria-label="Volver arriba">↑</button>
+
 <footer>
-
-Seminario: La familia como objeto de intervención psi  
-<br>
-Prof. Dra. Florencia Macchioli — 2026
-
+  <strong>Seminario: La familia como objeto de intervención psi</strong><br>
+  Prof. Dra. Florencia Macchioli — 2026
 </footer>
 
 <script>
+  const viewer = document.getElementById('docViewer');
+  const frame  = document.getElementById('docFrame');
+  const title  = document.getElementById('docTitle');
+  const close  = document.getElementById('closeDoc');
 
-const viewer = document.getElementById('docViewer');
-const frame  = document.getElementById('docFrame');
-const title  = document.getElementById('docTitle');
-const close  = document.getElementById('closeDoc');
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('.open-doc');
+    if (!link) return;
+    e.preventDefault();
+    const url = link.getAttribute('data-doc');
+    if (!url || url === '#') return;
+    title.textContent = link.textContent;
+    frame.src = url;
+    viewer.hidden = false;
+  });
 
-document.addEventListener('click', function(e){
+  close.onclick = () => {
+    viewer.hidden = true;
+    frame.src = '';
+  };
 
-const link = e.target.closest('.open-doc');
-if(!link) return;
+  function cerrarPopup() {
+    document.getElementById('popupAviso').style.display = 'none';
+  }
 
-e.preventDefault();
+  // Etiquetas automáticas PDF / DOC / DOCX
+  document.querySelectorAll('.materiales li a[href]').forEach((link) => {
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    const tag = document.createElement('span');
+    if (href.endsWith('.pdf')) {
+      tag.className = 'file-tag pdf';
+      tag.textContent = 'PDF';
+      link.after(tag);
+    } else if (href.endsWith('.docx')) {
+      tag.className = 'file-tag doc';
+      tag.textContent = 'DOCX';
+      link.after(tag);
+    } else if (href.endsWith('.doc')) {
+      tag.className = 'file-tag doc';
+      tag.textContent = 'DOC';
+      link.after(tag);
+    }
+  });
 
-const url = link.getAttribute('data-doc');
-if(!url || url === '#') return;
+  // Expandir / Contraer todo
+  const allDetails = Array.from(document.querySelectorAll('.materiales details'));
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    allDetails.forEach((d) => { d.open = true; });
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    allDetails.forEach((d) => { d.open = false; });
+  });
 
-title.textContent = link.textContent;
-frame.src = url;
+  // Buscador en vivo de bibliografía
+  const searchInput = document.getElementById('bibSearch');
+  const searchCount = document.getElementById('searchCount');
+  const bibItems = Array.from(document.querySelectorAll('.materiales li'));
 
-viewer.hidden = false;
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
 
-});
+    if (!query) {
+      bibItems.forEach((li) => li.classList.remove('is-hidden'));
+      allDetails.forEach((d) => d.classList.remove('is-hidden'));
+      searchCount.style.display = 'none';
+      return;
+    }
 
-close.onclick = () => {
-viewer.hidden = true;
-frame.src = "";
-};
+    let matches = 0;
+    bibItems.forEach((li) => {
+      const text = li.textContent
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      const hit = text.includes(query);
+      li.classList.toggle('is-hidden', !hit);
+      if (hit) matches++;
+    });
 
-function cerrarPopup(){
-document.getElementById("popupAviso").style.display = "none";
-}
+    // Ocultar secciones vacías y abrir las que tienen coincidencias (de adentro hacia afuera)
+    [...allDetails].reverse().forEach((d) => {
+      const hasVisibleItem = d.querySelector('li:not(.is-hidden)') !== null;
+      d.classList.toggle('is-hidden', !hasVisibleItem);
+      if (hasVisibleItem) d.open = true;
+    });
 
+    searchCount.style.display = 'block';
+    searchCount.textContent = matches === 1
+      ? 'Se encontró 1 material.'
+      : `Se encontraron ${matches} materiales.`;
+  });
+
+  // Barra de progreso de lectura y botón volver arriba
+  const progressBar = document.getElementById('progressBar');
+  const backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
+    backToTop.classList.toggle('is-visible', scrollTop > 420);
+  }, { passive: true });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 </script>
 
 </body>
 </html>
+```
